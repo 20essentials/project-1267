@@ -1,0 +1,39 @@
+---
+import { baseUrl } from '@/utils/functions';
+const srcCamera = baseUrl('/assets/camera.png');
+---
+
+<img class='am-camera' src={srcCamera} alt='hello' />
+
+<style>
+  .am-camera {
+    position: fixed;
+    top: 1.4vmax;
+    right: 1.4vmax;
+    width: 3.2vmax;
+    z-index: 50;
+  }
+</style>
+
+<script>
+  import { $ } from '@/utils/functions';
+  import { snapdom } from '@zumer/snapdom';
+  const elementToTakePhoto = $('#demowrapper');
+
+  document.addEventListener('click', async e => {
+    const target = e.target as HTMLElement;
+    if (target.matches('.am-camera')) {
+      const result = await snapdom(elementToTakePhoto, {
+        embedFonts: true,
+        clip: {
+          x: 0,
+          y: window.scrollY, 
+          width: window.innerWidth,
+          height: window.innerHeight
+        }
+      });
+
+      await result.download({ format: 'jpg', filename: 'photo' });
+    }
+  });
+</script>

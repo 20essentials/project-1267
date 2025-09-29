@@ -1,0 +1,77 @@
+---
+import { baseUrl } from '@/utils/functions';
+import Camera from './Camera.astro';
+---
+
+<Camera />
+
+<div id='demowrapper'>
+  {
+    Array.from({ length: 7 }, (_, i) => (
+      <img
+        id={`demo${i + 1}`}
+        src={baseUrl(`/assets/a${i + 1}.avif`)}
+        alt='Photo'
+      />
+    ))
+  }
+
+  <div id='codeby'>
+    <a target='_blank' href='#'>Code By <span>DOMINIC</span></a>
+  </div>
+</div>
+
+<script>
+  // src/animations/LandingPageScrollTrigger.ts
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
+export function LandingPageScrollTrigger(): void {
+  const demowrapper = document.querySelector<HTMLElement>("#demowrapper");
+  const codebyLink = document.querySelector<HTMLAnchorElement>("#codeby a");
+  const codebySpan = document.querySelector<HTMLElement>("#codeby a span");
+
+  if (!demowrapper || !codebyLink || !codebySpan) return;
+
+  // ---------------- Hover Animation ----------------
+  codebyLink.addEventListener("pointerenter", () => {
+    gsap.to(demowrapper, { backgroundColor: "#f0f0f0" });
+    gsap.to(codebyLink, { color: "#2e2e2e" });
+    gsap.to(codebySpan, { color: "#000000" });
+  });
+
+  codebyLink.addEventListener("pointerleave", () => {
+    gsap.to(demowrapper, { backgroundColor: "#000000" });
+    gsap.to(codebyLink, { color: "#e6e6e6" });
+    gsap.to(codebySpan, { color: "#f0f0f0" });
+  });
+  // ---------------- /Hover Animation ----------------
+
+  const tl = gsap.timeline({
+    scrollTrigger: {
+      trigger: demowrapper,
+      start: "0% 0%",
+      end: "100% 0%",
+      pin: demowrapper,
+      scrub: 2.2,
+    },
+  });
+
+  tl.to("#demowrapper #demo7", { transform: "translateZ(4500px)" }, 0)
+    .to("#demowrapper #demo6", { transform: "translateZ(3700px)" }, 0)
+    .to("#demowrapper #demo5", { transform: "translateZ(3100px)" }, 0)
+    .to("#demowrapper #demo4", { transform: "translateZ(2800px)" }, 0)
+    .to("#demowrapper #demo3", { transform: "translateZ(2600px)" }, 0)
+    .to("#demowrapper #demo2", { transform: "translateZ(2400px)" }, 0)
+    .to("#demowrapper #demo1", { transform: "translateZ(2200px)" }, 0)
+    .from(codebyLink, { y: 130, opacity: 0 }, 0.31);
+}
+
+// Inicialización
+window.addEventListener("load", () => {
+  LandingPageScrollTrigger();
+});
+
+</script>
